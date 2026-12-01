@@ -15,7 +15,11 @@ int main() {
         freqMap[stoi(line)] += 1;
     }
 
-    set<ii, std::greater<ii>> values;
+    /* Part 1 */
+    // set<ii, std::greater<ii>> values;
+
+    /* Part 2 */
+    set<ii> values;
 
     for (auto it : freqMap) {
         values.insert(ii(it.second, it.first));
