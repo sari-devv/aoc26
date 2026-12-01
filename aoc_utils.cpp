@@ -1,7 +1,7 @@
 #include "aoc_utils.hpp"
 #include "default.hpp"
 
-void InputReader::readFile(const string& fileName) {
+void InputReader::readFile(const string &fileName) {
 
     ifstream in{fileName};
     if (!in) {
@@ -16,14 +16,12 @@ void InputReader::readFile(const string& fileName) {
 }
 
 void InputReader::readInput(int day) {
-    string fileName = "/Users/whysoserious/repos/aoc/aoc25/day" +
+    string fileName = "/Users/whysoserious/repos/aoc/aoc26/day" +
                       std::to_string(day) + "/input.txt";
     readFile(fileName);
 }
 
-vector<string>& InputReader::getLines() {
-    return m_lines;
-}
+vector<string> &InputReader::getLines() { return m_lines; }
 
 vector<string> StringTokenizer::sGetTokens(string str, string delimiter) {
     size_t iterator = 0;
