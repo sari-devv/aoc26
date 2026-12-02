@@ -1,1 +1,5 @@
 IndentWidth: 4
+# Never put a function body on the same line as its declaration
+AllowShortFunctionsOnASingleLine: None
+# Never collapse an enum onto a single line
+AllowShortEnumsOnASingleLine: false
