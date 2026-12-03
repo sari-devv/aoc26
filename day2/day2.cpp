@@ -54,6 +54,38 @@ class Robot {
 
         return distTravelled;
     }
+
+    int maxDistance2(const string &instructions) {
+        int maxDist = 0;
+        vi colorFreq(Color::Last, 0);
+
+        for (char c : instructions) {
+            colorFreq[charToColor(c)]++;
+        }
+
+        maxDist += 6 * colorFreq[0];
+
+        Color lastColor = Color::Red;
+
+        for (int i = colorFreq.size() - 1; i >= 1; i--) {
+            if (colorFreq[i] < 1) {
+                continue;
+            }
+
+            int distFromLastColor = distBetweenColors(lastColor, Color(i));
+            if (colorFreq[i] >= 2) {
+                maxDist += distFromLastColor + 6 * (colorFreq[i] - 1);
+            }
+
+            else {
+                maxDist += distFromLastColor * colorFreq[i];
+            }
+
+            lastColor = Color(i);
+        }
+
+        return maxDist;
+    }
 };
 
 int main() {
@@ -62,7 +94,8 @@ int main() {
 
     Robot robot;
 
-    cout << robot.maxDistance(inputReader.getLines()[0]) << endl;
+    // cout << robot.maxDistance(inputReader.getLines()[0]) << endl;
+    cout << robot.maxDistance2(inputReader.getLines()[0]) << endl;
 
     return 0;
 }
