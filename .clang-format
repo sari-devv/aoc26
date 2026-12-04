@@ -3,3 +3,5 @@ IndentWidth: 4
 AllowShortFunctionsOnASingleLine: None
 # Never collapse an enum onto a single line
 AllowShortEnumsOnASingleLine: false
+AccessModifierOffset: -4
+PointerAlignment: Left
